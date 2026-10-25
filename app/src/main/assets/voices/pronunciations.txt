@@ -1,0 +1,16 @@
+# Written term = spoken form. Case-sensitive whole words; edit and rebuild.
+# These substitutions affect speech only. Use normal spelling, not IPA or SSML.
+Syn = sin
+petalOS = petal O S
+NPU = N P U
+GPU = G P U
+CPU = C P U
+TTS = T T S
+STT = S T T
+USB = U S B
+UI = U I
+API = A P I
+AOSP = A O S P
+WiFi = why fy
+Wi-Fi = why fy
+GHz = gigahertz

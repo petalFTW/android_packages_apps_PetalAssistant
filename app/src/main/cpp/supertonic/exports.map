@@ -1,0 +1,1 @@
+{ global: Java_org_petalos_assistant_voice_SupertonicTtsEngine_*; local: *; };

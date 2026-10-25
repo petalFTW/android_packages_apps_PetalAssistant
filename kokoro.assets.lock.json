@@ -1,0 +1,47 @@
+{
+  "backend": "moonshine-voice:0.1.5",
+  "snapshot": "2026-09-27",
+  "voice": "kokoro_af_heart",
+  "files": [
+    {
+      "file": "en_us/oov/onnx-config.json",
+      "sha256": "60a7cf2592ae66702f56e4368a8614e72235eef89205de96f4cf6bace96c5692"
+    },
+    {
+      "file": "en_us/oov/model.ort",
+      "sha256": "ef8d07a0577a07617fabf5282d80d680e4e17ad07a763e7e3748417f94554d94"
+    },
+    {
+      "file": "en_us/g2p-config.json",
+      "sha256": "f10e652b28c49edd90a94ceb139b94d2368de5814650d81289fcb985fe1ca0f5"
+    },
+    {
+      "file": "en_us/dict_filtered_heteronyms.tsv",
+      "sha256": "8fb0fa0e3ce1a74b864f03c06ace015257660fa2116c6157d11061f4e35bb6b7"
+    },
+    {
+      "file": "kokoro/voices/af_heart.kokorovoice",
+      "sha256": "908e14de5b4709da55562129164e618f5d135fcc34dac419e0c3de5189b72d2c"
+    },
+    {
+      "file": "kokoro/config.json",
+      "sha256": "5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f"
+    },
+    {
+      "file": "kokoro/prosody.model.ort",
+      "sha256": "e4f83bf18d786ab8c9cd2ad21e326021b9d7d5fe776458755e075c8574ff876a"
+    },
+    {
+      "file": "kokoro/prosody.weights.ort",
+      "sha256": "7ead0eed0498a6b8f7abebb7c9bc2867293c5d7cbb71d2bdf442b7ba48ae77e7"
+    },
+    {
+      "file": "kokoro/decoder.model.ort",
+      "sha256": "1deaf4c42124a9034e325cf6057ebe58f80f429af68401c573c519a3dd7e56bd"
+    },
+    {
+      "file": "kokoro/decoder.weights.ort",
+      "sha256": "80272c16d48026641ee0971252be2a3e24ae0bea75a35ad1a822c124cb3a266e"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "source": "https://github.com/supertone-oss-archive/supertonic",
+  "revision": "1e9799e964ea4c0dad7cde993b65c3c813a7b373",
+  "json_url": "https://raw.githubusercontent.com/nlohmann/json/v3.11.3/single_include/nlohmann/json.hpp",
+  "json_sha256": "9bea4c8066ef4a1c206b2be5a36302f8926f7fdc6087af5d20b417d0cf103ea6"
+}

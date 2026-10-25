@@ -1,0 +1,14 @@
+.gradle/
+.cxx/
+**/build/
+local.properties
+third_party/
+results/
+
+**/__pycache__/
+
+prebuilt/
+/Android.bp
+native-runtime/
+qwen-runtime/
+*.md

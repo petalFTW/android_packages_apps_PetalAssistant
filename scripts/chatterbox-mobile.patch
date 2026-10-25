@@ -1,0 +1,51 @@
+diff --git a/include/chatterbox/types.hpp b/include/chatterbox/types.hpp
+index ac4dbfa..ed267c8 100644
+--- a/include/chatterbox/types.hpp
++++ b/include/chatterbox/types.hpp
+@@ -1,6 +1,7 @@
+ #pragma once
+ 
+ #include <cstdint>
++#include <functional>
+ #include <stdexcept>
+ #include <string>
+ #include <vector>
+@@ -54,6 +55,7 @@ struct EncodedText {
+ };
+ 
+ struct GenerationOptions {
++  std::function<bool()> is_cancelled;
+   int64_t max_new_tokens = 1000;
+   float exaggeration = 0.5f;
+   float temperature = 0.8f;
+diff --git a/src/onnx_backend.cpp b/src/onnx_backend.cpp
+index 6e4c0bd..cac66ca 100644
+--- a/src/onnx_backend.cpp
++++ b/src/onnx_backend.cpp
+@@ -178,8 +178,8 @@ class OnnxBackend final : public Backend {
+         memory_(Ort::MemoryInfo::CreateCpu(OrtDeviceAllocator, OrtMemTypeCPU)),
+         variant_(manifest.variant) {
+     // Use all available CPU threads for maximum parallelism
+-    session_options_.SetIntraOpNumThreads(0);  // 0 = use all cores
+-    session_options_.SetInterOpNumThreads(0);  // 0 = use all cores
++    session_options_.SetIntraOpNumThreads(4);  // 0 = use all cores
++    session_options_.SetInterOpNumThreads(1);  // 0 = use all cores
+     session_options_.SetGraphOptimizationLevel(GraphOptimizationLevel::ORT_ENABLE_ALL);
+     session_options_.SetExecutionMode(ExecutionMode::ORT_SEQUENTIAL);
+     session_options_.EnableMemPattern();
+@@ -293,6 +293,7 @@ class OnnxBackend final : public Backend {
+     bool emitted_stop_token = false;
+ 
+     while (static_cast<int64_t>(all_ids.size()) < max_length) {
++      if (options.is_cancelled && options.is_cancelled()) throw Error("Speech cancelled");
+       std::vector<float> last_logits = last_logits_row(logits, use_cfg ? options.cfg_weight : 0.0f);
+       const int64_t next = sampler.sample(last_logits, generated);
+       generated.push_back(next);
+@@ -325,6 +326,7 @@ class OnnxBackend final : public Backend {
+     if (variant_ == "turbo") {
+       speech_tokens.insert(speech_tokens.end(), {kSilenceToken, kSilenceToken, kSilenceToken});
+     }
++    if (options.is_cancelled && options.is_cancelled()) throw Error("Speech cancelled");
+     Audio audio = run_decoder(speech_tokens, speaker);
+     if (multilingual) {
+       const size_t generated_frames =

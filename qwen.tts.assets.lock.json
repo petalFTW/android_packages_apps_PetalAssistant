@@ -1,0 +1,19 @@
+{
+  "model": "Qwen3-TTS 1.7B CustomVoice Q4_K_M + 12Hz codec Q8_0",
+  "repo": "Serveurperso/Qwen3-TTS-GGUF",
+  "revision": "b7ee2e8c7459c3bea99da23e3d178125a7d1713c",
+  "files": [
+    {
+      "name": "qwen-talker-1.7b-customvoice-Q4_K_M.gguf",
+      "url": "https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/resolve/b7ee2e8c7459c3bea99da23e3d178125a7d1713c/qwen-talker-1.7b-customvoice-Q4_K_M.gguf",
+      "size": 1182631296,
+      "sha256": "cc328834a631bc08bf9f43e62fa23f8a1383d9b429864ce6690cfb172077fc4a"
+    },
+    {
+      "name": "qwen-tokenizer-12hz-Q8_0.gguf",
+      "url": "https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/resolve/b7ee2e8c7459c3bea99da23e3d178125a7d1713c/qwen-tokenizer-12hz-Q8_0.gguf",
+      "size": 291150624,
+      "sha256": "1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94"
+    }
+  ]
+}

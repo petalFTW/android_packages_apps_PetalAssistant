@@ -1,0 +1,41 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 0f4de7d..c6983ae 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -9,7 +9,7 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+ # Compiler flags
+ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -Wpedantic")
+-    set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -O3 -march=native")
++    set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -O3")
+     set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -g -O0")
+ endif()
+ 
+diff --git a/src/pipeline/pipeline_synthesize.cpp b/src/pipeline/pipeline_synthesize.cpp
+index a73b00a..825b4ee 100644
+--- a/src/pipeline/pipeline_synthesize.cpp
++++ b/src/pipeline/pipeline_synthesize.cpp
+@@ -1459,6 +1459,10 @@ tts_result pipeline_internal::ops::synthesize_internal(Qwen3TTS & self,
+     std::vector<int32_t> generated_codes;
+     tts_code_frame_callback_t frame_callback;
+     frame_callback = [&](const int32_t * frame_codes, int32_t frame_codebooks, int32_t frame_index) {
++        if (params.is_cancelled && params.is_cancelled()) {
++            stream_error = "Cancelled";
++            return false;
++        }
+         if (result.t_ttfa_ms < 0) {
+             result.t_ttfa_ms = get_time_ms() - t_generate_start;
+         }
+diff --git a/src/qwen3_tts.h b/src/qwen3_tts.h
+index 4829541..c82bcc2 100644
+--- a/src/qwen3_tts.h
++++ b/src/qwen3_tts.h
+@@ -32,6 +32,8 @@ struct icl_prompt {
+ 
+ // TTS generation parameters
+ struct tts_params {
++    // Mobile host cancellation, checked between generated codec frames.
++    std::function<bool()> is_cancelled;
+     // Maximum number of audio tokens to generate
+     int32_t max_audio_tokens = 4096;
+     

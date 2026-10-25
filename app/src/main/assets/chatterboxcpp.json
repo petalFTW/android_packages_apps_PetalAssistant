@@ -1,0 +1,12 @@
+{
+  "backend": "onnx",
+  "variant": "turbo",
+  "sample_rate": 24000,
+  "tokenizer": "tokenizer.json",
+  "config": "config.json",
+  "model_id": "ResembleAI/chatterbox-turbo-ONNX",
+  "embed_tokens": "onnx/embed_tokens_quantized.onnx",
+  "speech_encoder": "onnx/speech_encoder_quantized.onnx",
+  "language_model": "onnx/language_model_q4.onnx",
+  "conditional_decoder": "onnx/conditional_decoder_quantized.onnx"
+}

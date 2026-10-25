@@ -1,0 +1,10 @@
+
+// FastRPC's CDSP loader needs an ELF on the filesystem, not in an APK zip.
+// Appended by scripts/stage-rom.sh only when the staged APK carries the lib.
+prebuilt_etc {
+    name: "PetalAssistantHtPDsp",
+    src: "prebuilt/libggml-htp-v81.so",
+    filename: "libggml-htp-v81.so",
+    sub_dir: "petalassistant/cdsp",
+    product_specific: true,
+}

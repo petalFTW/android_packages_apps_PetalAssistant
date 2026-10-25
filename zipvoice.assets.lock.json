@@ -1,0 +1,70 @@
+{
+  "model": "ZipVoice Distill",
+  "voice": "zipvoice_english_female",
+  "source": "Moonshine 0.1.5 runtime dependency manifest, HTTPS origin and object ETag verification",
+  "files": [
+    {
+      "name": "en_us/dict_filtered_heteronyms.tsv",
+      "url": "https://download.moonshine.ai/tts/en_us/dict_filtered_heteronyms.tsv",
+      "size": 2900453,
+      "sha256": "8fb0fa0e3ce1a74b864f03c06ace015257660fa2116c6157d11061f4e35bb6b7",
+      "etag": "d2356d46e24ad3aedc8c54718a7046aa"
+    },
+    {
+      "name": "en_us/g2p-config.json",
+      "url": "https://download.moonshine.ai/tts/en_us/g2p-config.json",
+      "size": 60,
+      "sha256": "f10e652b28c49edd90a94ceb139b94d2368de5814650d81289fcb985fe1ca0f5",
+      "etag": "af03adb38e46428f71e4339fcb88c2b2"
+    },
+    {
+      "name": "en_us/oov/model.ort",
+      "url": "https://download.moonshine.ai/tts/en_us/oov/model.ort",
+      "size": 22143488,
+      "sha256": "ef8d07a0577a07617fabf5282d80d680e4e17ad07a763e7e3748417f94554d94",
+      "etag": "e783d8e9696c4e44f0b5ab611f2de4ab"
+    },
+    {
+      "name": "en_us/oov/onnx-config.json",
+      "url": "https://download.moonshine.ai/tts/en_us/oov/onnx-config.json",
+      "size": 4641,
+      "sha256": "60a7cf2592ae66702f56e4368a8614e72235eef89205de96f4cf6bace96c5692",
+      "etag": "f367e8421862daf713dccdccddd00400"
+    },
+    {
+      "name": "zipvoice/text_encoder.ort",
+      "url": "https://download.moonshine.ai/tts/zipvoice/text_encoder.ort",
+      "size": 7602928,
+      "sha256": "8d87e14bbb0eba1d7974d4d47dcc2135ad2a211dc579cb4039354b9544cdeff9",
+      "etag": "e5565ce10d6f77a93a871d2ccd2e7c97"
+    },
+    {
+      "name": "zipvoice/fm_decoder.ort",
+      "url": "https://download.moonshine.ai/tts/zipvoice/fm_decoder.ort",
+      "size": 185283896,
+      "sha256": "8fcbd6044d9543cfa8ecdc1379cd5c3b66687101beb494d48628c7c131f13ac1",
+      "etag": "3d9a739835ca98239322cacd6451e075"
+    },
+    {
+      "name": "zipvoice/vocoder.ort",
+      "url": "https://download.moonshine.ai/tts/zipvoice/vocoder.ort",
+      "size": 62613560,
+      "sha256": "e80768834a2dab138317650598e81e2031a0eaefdd2131e4deaed894a4774621",
+      "etag": "9480a8f231cf0911c54bcc2a5332ed37"
+    },
+    {
+      "name": "zipvoice/tokens.txt",
+      "url": "https://download.moonshine.ai/tts/zipvoice/tokens.txt",
+      "size": 2570,
+      "sha256": "ce98c1afc5f7a20c2484dffdd68a1fff0a4a2cc707328833750c4476c37cdbda",
+      "etag": "a2abf5566c25a367c0b44197e4728ba2"
+    },
+    {
+      "name": "zipvoice/model.json",
+      "url": "https://download.moonshine.ai/tts/zipvoice/model.json",
+      "size": 697,
+      "sha256": "6aa1712ffa270a6f01885bdb51b2f466cf758e9489f62146faeb4113fc27dfaf",
+      "etag": "c143d1f32a11ca64628845737bf45ffc"
+    }
+  ]
+}

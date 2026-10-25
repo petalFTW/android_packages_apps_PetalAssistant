@@ -1,0 +1,13 @@
+// Stage a release APK with scripts/stage-rom.sh before enabling this module.
+// New package id + dedicated key, installed over PetalAssistantStub.
+android_app_import {
+    name: "PetalAssistant",
+    apk: "prebuilt/PetalAssistant.apk",
+    certificate: ":petal_appcenter",
+    product_specific: true,
+    privileged: false,
+    dex_preopt: { enabled: false },
+}
+
+// The Hexagon CDSP prebuilt is appended by scripts/stage-rom.sh only when the
+// staged APK actually carries libggml-htp-v81.so. See integration/Android.bp.htpdsp.

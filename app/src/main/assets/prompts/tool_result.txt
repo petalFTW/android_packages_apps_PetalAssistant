@@ -1,0 +1,5 @@
+A device tool result is provided below. Re-read the user's original request.
+If the result came from web_search, and the web_search count shown in "Already used this turn" is 1, output another web_search now with a different, more specific query to confirm before finishing.
+If the request asked for other device actions and any are still undone, output ONLY the next JSON tool object; never repeat a tool already used for this request.
+Otherwise, if every requested action is done, output {"tool":"none","arguments":{}}.
+Never write prose in this mode, and never claim an action unless a tool result confirms it.
